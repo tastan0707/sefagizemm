@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gizz 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+}
+
+body{
+  background: radial-gradient(circle at top, #2b0a18, #000);
+  color:#fff;
+  font-family:'Poppins', sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.container{
+  min-height:100svh;
+  width:100%;
+  max-width:420px;
+  padding:40px 20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+h1{
+  font-family:'Playfair Display', serif;
+  font-size:42px;
+  margin-bottom:20px;
+  animation: glow 2.5s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px #ff4d6d; }
+  to{ text-shadow:0 0 25px #ff85a1; }
+}
+
+.main-text{
+  font-size:15px;
+  line-height:1.7;
+  color:#ffd6e0;
+  margin-bottom:30px;
+}
+
+button{
+  width:100%;
+  max-width:260px;
+  padding:14px;
+  margin:10px 0;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.music-btn{
+  background:linear-gradient(135deg,#1db954,#1ed760);
+  color:#000;
+  font-weight:600;
+}
+
+.music-btn:hover{
+  transform:scale(1.05);
+}
+
+.heart-btn{
+  background:linear-gradient(135deg,#ff4d6d,#ff85a1);
+  color:#fff;
+}
+
+.hidden-text{
+  display:none;
+  margin-top:25px;
+  font-size:15px;
+  line-height:1.6;
+  color:#ffe6ec;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(20px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  animation: floatUp 6s linear infinite;
+  font-size:16px;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  from{ transform:translateY(100vh) scale(0.6); opacity:1; }
+  to{ transform:translateY(-10vh) scale(1.2); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Gizz 💌</h1>
+
+  <div class="main-text">
+    ufak konular için yüreğini ve ruhunu rahatsız etmene lüzüm yok  
+    her zaman her daim ruhunu ve yüreğini rahatlatacak bir insan olarak  
+    her daim yanında olacağım
+  </div>
+
+  <button class="music-btn" onclick="openSpotify()">🎶 Şarkıyı Aç</button>
+  <button class="heart-btn" onclick="showText()">💌 Kalbimden Sana</button>
+
+  <div class="hidden-text" id="hiddenText">
+    Ben her zaman senin yanında olacağım, <b>Gizz</b>.<br><br>
+    Uzaktayken bile…<br><br>
+    Çünkü olunabilecek daha güzel bir yer, yok...
+  </div>
+</div>
+
+<script>
+function openSpotify(){
+  window.open(
+    "https://open.spotify.com/track/11IvpUALm0Canz1N6JBGEJ?si=f2139a96b09e4812",
+    "_blank"
+  );
+}
+
+function showText(){
+  document.getElementById("hiddenText").style.display="block";
+}
+
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(14+Math.random()*20)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},350);
+
+/* iPHONE – Instagram / WhatsApp içi tarayıcı uyarısı */
+const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isInApp=/Instagram|FBAN|FBAV|WhatsApp/i.test(navigator.userAgent);
+
+if(isIOS && isInApp){
+  const warn=document.createElement("div");
+  warn.innerHTML=`
+  <div style="
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+    font-family:-apple-system;
+  ">
+    <div>
+      <h2 style="margin-bottom:15px;">💌 Küçük Bir Rica</h2>
+      <p style="font-size:16px;line-height:1.5;">
+        Daha iyi bir deneyim için<br>
+        sağ üstten <b>Safari’de Aç</b> seçeneğine bas 🤍
+      </p>
+    </div>
+  </div>`;
+  document.body.appendChild(warn);
+}
+</script>
+
+</body>
+</html>
